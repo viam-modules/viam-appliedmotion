@@ -502,7 +502,7 @@ func (s *st) Stop(ctx context.Context, extras map[string]interface{}) error {
 func (s *st) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.logger.Debug("DoCommand called with %v", cmd)
+	s.logger.Debugf("DoCommand called with %v", cmd)
 	command := cmd["command"].(string)
 	response, err := s.comm.send(ctx, command)
 	return map[string]interface{}{"response": response}, err
